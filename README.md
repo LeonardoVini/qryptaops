@@ -1,5 +1,22 @@
 # QryptaOps AI — MVP
 
+---
+
+## 🎓 Empreendedorismo e Inovação — Entregável Parcial 4 (Protótipo)
+
+**Prazo de Entrega:** 12/04/2026
+
+### Integrantes do Grupo
+
+| Nome | RM |
+|---|---|
+| Guilherme Henrique Marin | 360561 |
+| Hugo Araújo Andrade | 364065 |
+| Leonardo Vinícius Loiola de Oliveira | 363493 |
+| Rene Mauricio Manzatto Sepulveda | 362018 |
+
+---
+
 Plataforma SaaS de logística inteligente para o middle-mile industrial brasileiro.
 Monorepo Turborepo com **API Fastify**, **Web Vite + TanStack Router** e **Mobile Expo**.
 
