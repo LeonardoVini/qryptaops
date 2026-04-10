@@ -2,16 +2,11 @@
 
 ---
 
-## 🎬 Demonstração do Sistema
+## 🎬 Demonstração & Apresentação
 
-> **[▶️ Assistir ao vídeo do sistema funcionando](https://drive.google.com/file/d/1KP2hb3vHT1ewg9jNm91Vn7O4G-xKeoZF/view?usp=share_link)**
-
----
-
-## 📊 Apresentação do Projeto
-
-- 📑 [QryptaOps_AI_MVP.pptx](QryptaOps_AI_MVP.pptx) — PowerPoint
-- 🍎 [QryptaOps_AI_MVP.key](QryptaOps_AI_MVP.key) — Keynote
+> **[📁 Acessar pasta no Google Drive](https://drive.google.com/drive/folders/1z65lUEMJ5YgmcmSqhf4G0alx1MqxZrJk?usp=share_link)**
+>
+> A pasta contém o vídeo de demonstração do sistema, a apresentação em PowerPoint (.pptx) e em Keynote (.key).
 
 ---
 
