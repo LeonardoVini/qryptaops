@@ -2,6 +2,19 @@
 
 ---
 
+## 🎬 Demonstração do Sistema
+
+> **[▶️ Assistir ao vídeo do sistema funcionando](https://drive.google.com/file/d/1KP2hb3vHT1ewg9jNm91Vn7O4G-xKeoZF/view?usp=share_link)**
+
+---
+
+## 📊 Apresentação do Projeto
+
+- 📑 [QryptaOps_AI_MVP.pptx](QryptaOps_AI_MVP.pptx) — PowerPoint
+- 🍎 [QryptaOps_AI_MVP.key](QryptaOps_AI_MVP.key) — Keynote
+
+---
+
 ## 🎓 Empreendedorismo e Inovação — Entregável Parcial 4 (Protótipo)
 
 **Prazo de Entrega:** 12/04/2026
