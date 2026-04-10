@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "QryptaOps Driver",
+    "slug": "qryptaops-driver",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "qryptaops",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "QryptaOps usa sua localização para rastrear o frete em tempo real.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "QryptaOps precisa da localização em segundo plano para registrar o trajeto."
+      }
+    },
+    "android": {
+      "package": "ai.qryptaops.driver",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Permita que o QryptaOps acesse sua localização para rastrear fretes."
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+// ─────────────────────────────────────────────
+//  QryptaOps AI — Prisma Schema
+// ─────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Enums ──────────────────────────────────────────────────
+
+enum UserRole {
+  ADMIN
+  SHIPPER
+  DRIVER
+  CARRIER
+}
+
+enum CompanyType {
+  INDUSTRY
+  CARRIER
+}
+
+enum ShipmentStatus {
+  PENDING
+  IN_TRANSIT
+  DELAYED
+  DELIVERED
+  CANCELLED
+}
+
+enum CustodyEventType {
+  PICKUP
+  HANDOFF
+  DELIVERY
+  CHECKPOINT
+}
+
+enum IncidentCategory {
+  MECHANICAL
+  WEATHER
+  TRAFFIC
+  SECURITY
+  DOCUMENTATION
+  OTHER
+}
+
+enum IncidentSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IncidentStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+// ── Models ─────────────────────────────────────────────────
+
+model Company {
+  id        String      @id @default(cuid())
+  name      String
+  cnpj      String      @unique
+  type      CompanyType
+  users     User[]
+  shipments Shipment[]
+  vehicles  Vehicle[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      UserRole @default(SHIPPER)
+  company   Company? @relation(fields: [companyId], references: [id])
+  companyId String?
+  shipments Shipment[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Driver {
+  id            String         @id @default(cuid())
+  name          String
+  cpf           String         @unique
+  phone         String
+  points        Int            @default(0)
+  vehicles      Vehicle[]
+  custodyEvents CustodyEvent[]
+  incidents     Incident[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Vehicle {
+  id        String     @id @default(cuid())
+  plate     String     @unique
+  model     String
+  carrier   Company    @relation(fields: [carrierId], references: [id])
+  carrierId String
+  driver    Driver?    @relation(fields: [driverId], references: [id])
+  driverId  String?
+  shipments Shipment[]
+  locations Location[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Shipment {
+  id            String         @id @default(cuid())
+  code          String         @unique
+  status        ShipmentStatus @default(PENDING)
+  origin        String
+  destination   String
+  originLat     Float
+  originLng     Float
+  destLat       Float
+  destLng       Float
+  expectedEta   DateTime
+  estimatedEta  DateTime?
+  actualEta     DateTime?
+  vehicle       Vehicle?       @relation(fields: [vehicleId], references: [id])
+  vehicleId     String?
+  shipper       User           @relation(fields: [shipperId], references: [id])
+  shipperId     String
+  company       Company        @relation(fields: [companyId], references: [id])
+  companyId     String
+  custodyEvents CustodyEvent[]
+  incidents     Incident[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model CustodyEvent {
+  id         String           @id @default(cuid())
+  shipment   Shipment         @relation(fields: [shipmentId], references: [id])
+  shipmentId String
+  driver     Driver           @relation(fields: [driverId], references: [id])
+  driverId   String
+  type       CustodyEventType
+  location   String
+  lat        Float
+  lng        Float
+  signature  String?
+  notes      String?
+  createdAt  DateTime         @default(now())
+}
+
+model Incident {
+  id         String           @id @default(cuid())
+  shipment   Shipment         @relation(fields: [shipmentId], references: [id])
+  shipmentId String
+  driver     Driver           @relation(fields: [driverId], references: [id])
+  driverId   String
+  description String
+  category   IncidentCategory
+  severity   IncidentSeverity
+  status     IncidentStatus   @default(OPEN)
+  lat        Float?
+  lng        Float?
+  resolvedAt DateTime?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id])
+  vehicleId String
+  lat       Float
+  lng       Float
+  speed     Float    @default(0)
+  heading   Float    @default(0)
+  timestamp DateTime @default(now())
+
+  @@index([vehicleId, timestamp])
+}

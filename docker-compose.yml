@@ -1,0 +1,82 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qryptaops_db
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: qryptaops
+      POSTGRES_PASSWORD: qryptaops_secret
+      POSTGRES_DB: qryptaops_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qryptaops -d qryptaops_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: qryptaops_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: qryptaops_api
+    restart: unless-stopped
+    ports:
+      - "3333:3333"
+    environment:
+      DATABASE_URL: "postgresql://qryptaops:qryptaops_secret@postgres:5432/qryptaops_db"
+      REDIS_URL: "redis://redis:6379"
+      JWT_SECRET: "dev_secret_change_me"
+      JWT_EXPIRES_IN: "7d"
+      API_PORT: "3333"
+      API_HOST: "0.0.0.0"
+      CORS_ORIGIN: "http://localhost:5173,http://localhost:8081"
+      USE_MOCK_AI: "true"
+      USE_MOCK_MAPS: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./packages/shared/src:/app/packages/shared/src
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: qryptaops_web
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: "http://localhost:3333/api"
+      VITE_WS_URL: "http://localhost:3333"
+    depends_on:
+      - api
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./packages/shared/src:/app/packages/shared/src
+
+volumes:
+  postgres_data:
+  redis_data:
